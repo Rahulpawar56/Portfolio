@@ -1,13 +1,11 @@
-import React from 'react';
 import HeroSection from '../components/HeroSection';
-import './Home.css';
+import { profile } from '../data/profile';
 
-const Home = () => {
-  return (
-    <div className="home">
-      <HeroSection />
-    </div>
-  );
-};
+const Home = () => (
+  <>
+    <title>{`${profile.name} · ${profile.title}`}</title>
+    <HeroSection />
+  </>
+);
 
 export default Home;

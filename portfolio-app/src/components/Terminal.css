@@ -1,0 +1,168 @@
+/* The terminal is always dark: it reads as a real console in both themes. */
+.term {
+  --term-bg: #0e0e11;
+  --term-line: #2a2a31;
+  --term-text: #e6e6ea;
+  --term-muted: #92929c;
+  --term-accent: #f2b544;
+  --term-ok: #3fb6a8;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--term-line);
+  border-radius: var(--radius);
+  background: var(--term-bg);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  box-shadow: 0 24px 60px -30px rgba(5, 10, 25, 0.6);
+  overflow: hidden;
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--term-line);
+}
+
+.term-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.term-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--term-line);
+}
+
+.term-title {
+  font-size: 0.75rem;
+  color: var(--term-muted);
+}
+
+.term-body {
+  height: 300px;
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: text;
+}
+
+.term-entry + .term-entry {
+  margin-top: 0.6rem;
+}
+
+.term-body p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-output {
+  color: var(--term-muted);
+}
+
+.term-entry .term-output:nth-of-type(2) {
+  color: var(--term-text);
+}
+
+.term-prompt {
+  color: var(--term-ok);
+  white-space: nowrap;
+}
+
+.term-cmd {
+  color: var(--term-accent);
+}
+
+.term-link {
+  color: var(--term-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(242, 181, 68, 0.4);
+}
+
+.term-link:hover {
+  text-decoration-color: var(--term-accent);
+}
+
+.term-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--term-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.term-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 16px; /* prevents iOS zoom on focus */
+  line-height: 1.4;
+  color: var(--term-text);
+  caret-color: var(--term-accent);
+}
+
+.term-input:focus {
+  outline: none;
+}
+
+.term:focus-within {
+  border-color: #45454f;
+}
+
+.term-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0.8rem;
+  border-top: 1px solid var(--term-line);
+}
+
+.term-chip {
+  min-height: 32px;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--term-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--term-muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.term-chip:hover:not(:disabled) {
+  color: var(--term-text);
+  border-color: var(--term-muted);
+}
+
+.term-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.term-chip:focus-visible,
+.term-link:focus-visible {
+  outline-color: var(--term-accent);
+}

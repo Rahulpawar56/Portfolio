@@ -1,0 +1,349 @@
+.seq {
+  --seq-bg: var(--surface);
+  container-type: inline-size;
+  container-name: seq;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--seq-bg);
+}
+
+.seq-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.seq-title {
+  font-weight: 600;
+}
+
+.seq-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.seq-controls .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.seq-play {
+  min-width: 7.5rem;
+}
+
+/* ---------- Diagram (sequence layout, ≥ 720px) ---------- */
+.seq-diagram {
+  position: relative;
+}
+
+.seq-lanes {
+  display: none;
+}
+
+.seq-steps {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.seq-step {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seq-step:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.seq-step.is-active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.seq-step-index {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.seq-step.is-done .seq-step-index {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.seq-step.is-active .seq-step-index {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.seq-arrow {
+  display: none;
+}
+
+.seq-step-mobile {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.seq-step-route {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.seq-step-text {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Sequence layout once the diagram itself is wide enough (not the viewport). */
+@container seq (min-width: 640px) {
+  .seq-lanes {
+    position: absolute;
+    inset: 0 0 0 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(var(--lanes), 1fr);
+    pointer-events: none;
+  }
+
+  .seq-lane {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Lifeline */
+  .seq-lane::after {
+    content: '';
+    position: absolute;
+    top: 3rem;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed var(--line-strong);
+    transition: border-color 0.2s ease;
+  }
+
+  .seq-lane.is-active::after {
+    border-left-color: var(--accent);
+  }
+
+  .seq-lane-label {
+    height: 2.5rem;
+    max-width: 92%;
+    padding: 0 0.5rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--text-muted);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .seq-lane.is-active .seq-lane-label {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .seq-steps {
+    position: relative;
+    padding-top: 3.25rem;
+    gap: 0;
+  }
+
+  .seq-step {
+    grid-template-columns: 2.5rem repeat(var(--lanes), 1fr);
+    gap: 0;
+    min-height: 3rem;
+    padding: 0.35rem 0;
+  }
+
+  .seq-step:hover,
+  .seq-step.is-active {
+    background: transparent;
+  }
+
+  .seq-step-index {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .seq-step-mobile {
+    display: none;
+  }
+
+  /* Arrow spans --cols lanes; the line runs between the centres of the outer lanes. */
+  .seq-arrow {
+    position: relative;
+    grid-row: 1;
+    display: block;
+    height: 2.25rem;
+  }
+
+  .seq-arrow::before {
+    content: '';
+    position: absolute;
+    left: calc(50% / var(--cols, 1));
+    right: calc(50% / var(--cols, 1));
+    bottom: 0.45rem;
+    border-top: 1.5px solid var(--line-strong);
+    transition: border-color 0.2s ease;
+  }
+
+  .seq-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: calc(0.45rem - 4px);
+    width: 0;
+    height: 0;
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .seq-arrow--right::after {
+    right: calc(50% / var(--cols, 1));
+    border-left: 8px solid var(--line-strong);
+  }
+
+  .seq-arrow--left::after {
+    left: calc(50% / var(--cols, 1));
+    border-right: 8px solid var(--line-strong);
+  }
+
+  .seq-arrow--self::before {
+    left: 50%;
+    right: auto;
+    width: 1.5rem;
+    height: 0.9rem;
+    bottom: 0.1rem;
+    border: 1.5px solid var(--line-strong);
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .seq-arrow--self::after {
+    display: none;
+  }
+
+  /* Centred pill that masks the lifelines it crosses. */
+  .seq-arrow-label {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    max-width: 100%;
+    padding: 0 0.4rem;
+    transform: translateX(-50%);
+    background: var(--seq-bg);
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .seq-arrow--self .seq-arrow-label {
+    left: calc(50% + 1.9rem);
+    bottom: 0.25rem;
+    max-width: none;
+    padding: 0;
+    transform: none;
+    text-align: left;
+  }
+
+  .seq-step:hover .seq-arrow-label {
+    color: var(--text);
+  }
+
+  .seq-step.is-done .seq-arrow::before {
+    border-top-color: var(--ok);
+  }
+
+  .seq-step.is-done .seq-arrow--self::before {
+    border-color: var(--ok);
+  }
+
+  .seq-step.is-done .seq-arrow--right::after {
+    border-left-color: var(--ok);
+  }
+
+  .seq-step.is-done .seq-arrow--left::after {
+    border-right-color: var(--ok);
+  }
+
+  .seq-step.is-active .seq-arrow::before {
+    border-top-color: var(--accent);
+  }
+
+  .seq-step.is-active .seq-arrow--self::before {
+    border-color: var(--accent);
+  }
+
+  .seq-step.is-active .seq-arrow--right::after {
+    border-left-color: var(--accent);
+  }
+
+  .seq-step.is-active .seq-arrow--left::after {
+    border-right-color: var(--accent);
+  }
+
+  .seq-step.is-active .seq-arrow-label {
+    color: var(--text);
+    font-weight: 500;
+  }
+}
+
+/* ---------- Detail panel ---------- */
+.seq-detail {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 8.5rem;
+  padding: 1rem 1.1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.seq-detail-count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.seq-detail-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.seq-detail-body {
+  max-width: 68ch;
+  color: var(--text-muted);
+}

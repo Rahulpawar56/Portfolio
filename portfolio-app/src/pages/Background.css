@@ -1,0 +1,286 @@
+.bg-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.bg-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.bg-heading-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bg-about-text {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.bg-about-text p:first-child {
+  color: var(--text);
+}
+
+/* Timeline cards (Education, Experience): dot + rule on the left, entry card on the right. */
+.bg-timeline-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bg-scroll {
+  min-height: 0;
+  padding-right: 0.35rem;
+}
+
+.bg-scroll:focus-visible {
+  outline-offset: 4px;
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+/* Vertical rule */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: -1rem;
+  border-left: 2px solid var(--line-strong);
+}
+
+.timeline-item:last-child::before {
+  bottom: 0;
+}
+
+/* Dot */
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 10px -2px var(--accent);
+}
+
+.timeline-entry {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color 0.2s ease;
+}
+
+.timeline-entry:hover {
+  border-color: var(--accent);
+}
+
+.timeline-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.timeline-org {
+  font-style: italic;
+}
+
+.timeline-detail {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.timeline-group {
+  margin: 1.5rem 0 0.9rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.bg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.2rem;
+  list-style: none;
+}
+
+.bg-pill.bg-pill--outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.bg-pill {
+  justify-self: start;
+  margin: 0;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bg-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.bg-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.bg-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  border-left: 6px solid var(--accent);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.bg-journey-note {
+  margin: -0.6rem 0 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Vertical timeline: a real sequence, so numbered markers are earned. */
+.journey {
+  counter-reset: journey;
+  display: grid;
+  list-style: none;
+}
+
+.journey-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0 0 1.25rem 2.75rem;
+  counter-increment: journey;
+}
+
+.journey-step::before {
+  content: counter(journey);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.journey-step::after {
+  content: '';
+  position: absolute;
+  left: calc(0.875rem - 0.5px);
+  top: 1.85rem;
+  bottom: 0.1rem;
+  border-left: 1px solid var(--line);
+}
+
+.journey-step:last-child {
+  padding-bottom: 0;
+}
+
+.journey-step:last-child::after {
+  display: none;
+}
+
+.journey-step:last-child::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.journey-app {
+  font-weight: 500;
+}
+
+.journey-work {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+@container panel (min-width: 720px) {
+  .bg-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Side-by-side cards share a fixed height and scroll vertically inside. */
+  .bg-timeline-card {
+    height: 30rem;
+  }
+
+  .bg-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
+
+  .bg-about,
+  .bg-journey {
+    grid-column: 1 / -1;
+  }
+
+  .journey {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  /* Two columns: hide connectors that would cross the column break. */
+  .journey-step:nth-child(4)::after {
+    display: none;
+  }
+
+  .journey {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+  }
+}

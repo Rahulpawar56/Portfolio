@@ -1,0 +1,57 @@
+.modal {
+  width: min(960px, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 40px -12px var(--accent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal[open] {
+  animation: modalIn 0.22s var(--ease);
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.modal-inner {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  container-type: inline-size;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* Diagrams sit on the page background inside the dialog for contrast. */
+.modal .seq {
+  --seq-bg: var(--bg);
+}
+
+.modal .seq-detail {
+  background: var(--surface);
+}

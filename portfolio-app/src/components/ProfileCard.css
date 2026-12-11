@@ -1,0 +1,143 @@
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.profile-id {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 1.75rem 1.25rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-photo {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 24px -6px var(--accent);
+}
+
+.profile-name {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.profile-role {
+  font-size: var(--fs-sm);
+}
+
+.profile-company {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.profile-contact {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 36px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.profile-contact svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.profile-contact a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.profile-contact a:hover {
+  color: var(--accent);
+}
+
+/* Keep the address on one line; shrink slightly in the slimmer laptop sidebar. */
+.profile-contact .profile-email {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .profile-contact {
+    padding-inline: 1rem;
+  }
+
+  .profile-contact .profile-email {
+    font-size: 0.75rem;
+  }
+}
+
+.profile-skills {
+  flex: 1;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.profile-skills-title {
+  margin-bottom: 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.profile-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.profile-skill-list li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.profile-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-link:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px -4px var(--accent);
+}

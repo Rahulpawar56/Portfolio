@@ -1,0 +1,45 @@
+.expertise-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin-bottom: clamp(3rem, 7vw, 4.5rem);
+}
+
+.expertise-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.expertise-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 22px -12px var(--accent);
+}
+
+.expertise-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 0.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.expertise-card p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+@container panel (min-width: 560px) {
+  .expertise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container panel (min-width: 860px) {
+  .expertise-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

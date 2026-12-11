@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Source for public/Rahul-Pawar-Resume.pdf. Regenerate with: npm run resume -->
+<html lang="en"><head><meta charset="utf-8"><title>Rahul Shahadev Pawar - Resume</title>
+<style>
+@page { size: A4; margin: 12mm 14mm; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 9.3pt; line-height: 1.38; color: #141a26; }
+h1 { font-size: 20pt; font-weight: 600; letter-spacing: -0.02em; }
+.title { font-size: 10.5pt; color: #556074; margin-top: 2px; }
+.contact { margin-top: 5px; font-size: 8.8pt; }
+.contact a { color: #141a26; text-decoration: none; }
+.contact span + span::before { content: ' | '; color: #9aa3b4; }
+h2 { font-size: 9.8pt; font-weight: 600; color: #9a6200; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #dde2ea; }
+p { margin-bottom: 3px; }
+.row { display:flex; justify-content:space-between; gap: 12px; font-weight:600; font-size: 9.6pt; }
+.row span:last-child { font-weight: 400; color:#556074; white-space: nowrap; }
+.sub { color:#556074; }
+.edu + .edu { margin-top: 4px; }
+.proj { font-weight: 600; margin-top: 6px; }
+.proj em { font-style: normal; font-weight: 400; color:#556074; }
+ul { padding-left: 14px; }
+li { margin-bottom: 2px; }
+.skills div { margin-bottom: 1.5px; }
+.skills b { font-weight: 600; display:inline-block; min-width: 112px; }
+</style></head><body>
+<h1>Rahul Shahadev Pawar</h1>
+<div class="title">Software Engineer · 1.5+ years of experience</div>
+<div class="contact"><span><a href="mailto:rahulpawar565614@gmail.com">rahulpawar565614@gmail.com</a></span><span><a href="tel:+919119565614">+91 91195 65614</a></span><span><a href="https://github.com/Rahulpawar56">github.com/Rahulpawar56</a></span><span>Maharashtra,India</span></div>
+
+<h2>Summary</h2>
+<p>Software engineer building payment infrastructure and cinema ticket booking platforms: REST APIs, backend services, database-driven workflows and the Angular admin panels that operate them. Comfortable across the stack, with a focus on validation, security, auditability and tested code.</p>
+
+<h2>Experience</h2>
+<div class="row"><span>Software Engineer, Vernost Tech Ventures</span><span>1.5+ years · Present</span></div>
+
+<div class="proj">VePay: payment orchestration platform <em>(Admin Panel, Merchant Panel, Hosted Payment Page)</em></div>
+<ul>
+<li>Built single-active-session enforcement with device tracking and session revocation; added user-enumeration protection and password-reset link verification.</li>
+<li>Completed seamless and non-seamless payment gateway integrations with Jest tests; added refund support, session persistence and callback fixes.</li>
+<li>Added order-journey tracking for loyalty points-redemption and saved-card payment flows.</li>
+<li>Built reconciliation endpoints and screens, refund improvements, chargeback screens, bulk payout upload, webhook logs with resend, and custom webhooks.</li>
+<li>Built velocity-monitoring tools (bulk BIN upload, export, audit), acquirer credential and status-code configuration, activity-audit change tracking and a KPI dashboard.</li>
+<li>Most active committer on the Merchant Panel. Fixed SonarQube and Snyk findings and removed hard-coded secrets from configuration.</li>
+</ul>
+
+<div class="proj">Vecinema: cinema ticket booking platform <em>(Vecinema Engine, Cinema Engine, two Admin Panels)</em></div>
+<ul>
+<li>Built ticket download from admin-managed dynamic HTML templates (variables, conditionals, loops), plus QR code generation for orders.</li>
+<li>Built order confirmation emails with price, tax and offer breakdown; main author of the engine's email microservice with per-tenant SMTP and audit logs.</li>
+<li>Built per-tenant IP whitelisting (IPv4/IPv6, CIDR, ranges), IP and user-agent audit logging, and request-signature middleware in both engines.</li>
+<li>Built the direct-intent payment flow (saved cards, points/card split), apply-offer and B2B offer endpoints, and the transactions API.</li>
+<li>Built Zod validation generated from Mongoose models with nested filters and operators, with tests; set up SonarQube analysis.</li>
+<li>Most active committer on both admin panels: ticket-template management, scheduler screens, email templates and SMTP, OTP and temporary-password flows, role wizard, tenant settings and activity logs.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+<div><b>Backend</b>Node.js, Express, REST APIs, TypeScript, Zod, node-cron, Nodemailer</div>
+<div><b>Frontend</b>Angular, React, JavaScript, HTML, CSS, RxJS, ECharts</div>
+<div><b>Data</b>MongoDB, Mongoose, MySQL, Prisma</div>
+<div><b>Security</b>JWT and sessions, RBAC, HMAC request signing, IP whitelisting, audit logging</div>
+<div><b>Testing &amp; tools</b>Jest, Vitest, SonarQube, Postman, Git, Jira, AI-assisted development</div>
+</div>
+
+<h2>Education</h2>
+<div class="edu">
+<div class="row"><span>B.Tech, Computer Science and Engineering</span><span>2020 – 2024 · CGPA 9.0</span></div>
+<p class="sub">Shreeyash College of Engineering and Technology, Chhatrapati Sambhajinagar · Dr. Babasaheb Ambedkar Technological University (DBATU), Lonere, Raigad</p>
+</div>
+<div class="edu">
+<div class="row"><span>HSC (12th), Maharashtra State Board</span><span>2019 – 20 · 74%</span></div>
+</div>
+<div class="edu">
+<div class="row"><span>SSC (10th), Maharashtra State Board</span><span>2017 – 18 · 80%</span></div>
+</div>
+
+<h2>Certification</h2>
+<div class="row"><span>Java Full Stack Development, Giris Tech Hub, Pune</span><span>8-month course</span></div>
+</body></html>

@@ -1,0 +1,36 @@
+.principles {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.principle {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.principle-body {
+  color: var(--text-muted);
+}
+
+.principle-example {
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 2px solid var(--ok);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--ok-soft);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.approach-note {
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+@container panel (min-width: 640px) {
+  .principles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
