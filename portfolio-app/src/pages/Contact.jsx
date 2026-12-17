@@ -1,16 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useRef, useState } from 'react';
 import { Check, Copy, Github, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { profile } from '../data/profile';
 import { CONTACT_LIMITS as LIMITS, validateContact } from '../utils/validateContact';
-import {
-  buildHiddenFields,
-  FORM_ACTION,
-  isCoolingDown,
-  markSent,
-  returnUrlFor,
-  SENT_PARAM,
-} from '../utils/formSubmit';
+import { isCoolingDown, sendContactMessage } from '../utils/sendContactMessage';
 import './Contact.css';
 
 const MIN_FILL_TIME_MS = 3000; // Bots typically submit instantly.
@@ -46,20 +38,9 @@ const Contact = () => {
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [searchParams, setSearchParams] = useSearchParams();
-  // FormSubmit redirects back here with ?sent=1 after delivering the message.
-  const [status, setStatus] = useState(() =>
-    searchParams.get(SENT_PARAM) === '1'
-      ? { state: 'success', message: 'Message sent.' }
-      : { state: 'idle', message: '' },
-  );
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
   const [mountedAt] = useState(() => Date.now()); // for the minimum fill-time check
   const formRef = useRef(null);
-
-  // Drop ?sent=1 from the address so a refresh doesn't repeat the confirmation.
-  useEffect(() => {
-    if (searchParams.has(SENT_PARAM)) setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -103,11 +84,22 @@ const Contact = () => {
       return;
     }
 
-    // Native POST (not fetch): FormSubmit only sends the visitor's thank-you email
-    // for regular form submissions with its captcha step left on.
-    markSent();
     setStatus({ state: 'sending', message: '' });
-    formRef.current.submit();
+    try {
+      await sendContactMessage(values);
+      setValues(EMPTY_FORM);
+      setTouched({});
+      setErrors({});
+      setStatus({ state: 'success', message: '' });
+    } catch (error) {
+      setStatus({
+        state: 'error',
+        message:
+          error?.code === 'not-configured'
+            ? `The contact form isn’t set up yet. Please email ${profile.email} directly.`
+            : `Message not sent. Check your connection and try again, or email ${profile.email}.`,
+      });
+    }
   };
 
   const fieldProps = (name) => ({
@@ -201,8 +193,6 @@ const Contact = () => {
         <form
           ref={formRef}
           className="card contact-form"
-          action={FORM_ACTION}
-          method="POST"
           onSubmit={handleSubmit}
           noValidate
           aria-labelledby="contact-title"
@@ -257,7 +247,7 @@ const Contact = () => {
             <label htmlFor="contact-company">Company</label>
             <input
               id="contact-company"
-              name="_honey"
+              name="company"
               type="text"
               tabIndex={-1}
               autoComplete="off"
@@ -265,13 +255,6 @@ const Contact = () => {
               onChange={(e) => setValues((prev) => ({ ...prev, company: e.target.value }))}
             />
           </div>
-
-          {/* FormSubmit control fields: subject line, reply-to, layout, auto-reply, return URL. */}
-          {Object.entries(buildHiddenFields(values, returnUrlFor(window.location))).map(
-            ([name, value]) => (
-              <input key={name} type="hidden" name={name} value={value} />
-            ),
-          )}
 
           <div className="form-footer">
             <button type="submit" className="btn btn-primary" disabled={isSending}>
